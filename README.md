@@ -1,4 +1,3 @@
-````markdown
 # desktop-stack
 
 Fastfetch-friendly detector for a Linux desktop stack.
@@ -209,6 +208,3 @@ The detector only reports currently running components.
 Launchers like `rofi`, `wofi`, `fuzzel`, or `walker` are often not shown because they usually run only while the launcher window is open.
 
 For best results, run it from the same user session as Fastfetch.
-
-```
-```
