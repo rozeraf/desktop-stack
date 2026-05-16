@@ -1,0 +1,13 @@
+[package]
+name = "desktop-stack"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Fast /proc-based desktop stack detector for fastfetch"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
