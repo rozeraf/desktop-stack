@@ -1,9 +1,11 @@
 [package]
 name = "desktop-stack"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 license = "MIT"
 description = "Fast /proc-based desktop stack detector for fastfetch"
+
+[dependencies]
 
 [profile.release]
 opt-level = 3
