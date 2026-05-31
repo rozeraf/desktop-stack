@@ -379,7 +379,11 @@ fn detect_compositor(seen: &Seen) -> String {
 fn detect_shells(seen: &Seen) -> Vec<String> {
     let mut out = Vec::new();
 
-    if let Some(qs) = detect_quickshell(seen) {
+    // v5 is a native C++/OpenGL binary; check it before quickshell so the two
+    // variants are mutually exclusive and labelled correctly.
+    if let Some(v5) = detect_noctalia_v5(seen) {
+        add_unique(&mut out, v5);
+    } else if let Some(qs) = detect_quickshell(seen) {
         add_unique(&mut out, qs);
     }
 
@@ -400,6 +404,16 @@ fn detect_shells(seen: &Seen) -> Vec<String> {
     }
 
     out
+}
+
+/// Detect Noctalia Shell v5 - native C++/OpenGL ES rewrite, no Quickshell/Qt dependency.
+/// The Meson build installs a single `noctalia` binary to /usr/local/bin/noctalia.
+/// Config lives in $XDG_CONFIG_HOME/noctalia/ (TOML files), not in quickshell's config tree.
+fn detect_noctalia_v5(seen: &Seen) -> Option<String> {
+    if seen.has_name("noctalia") {
+        return Some("Noctalia Shell v5".to_string());
+    }
+    None
 }
 
 fn detect_quickshell(seen: &Seen) -> Option<String> {
@@ -426,8 +440,14 @@ fn detect_quickshell(seen: &Seen) -> Option<String> {
         }
     }
 
-    if seen.has_text("noctalia-shell") || seen.has_text("noctalia") {
-        return Some("Noctalia Shell (Quickshell)".to_string());
+    // Text-based noctalia detection only applies to v4 (Quickshell-based).
+    // Guard against v5's `noctalia` binary showing up in has_text results.
+    let v5_running = seen.has_name("noctalia");
+
+    if !v5_running {
+        if seen.has_text("noctalia-shell") || seen.has_text("noctalia") {
+            return Some("Noctalia Shell (Quickshell)".to_string());
+        }
     }
 
     if seen.has_text("caelestia-shell") || seen.has_text("caelestia") {
