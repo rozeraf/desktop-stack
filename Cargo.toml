@@ -4,6 +4,9 @@ version = "0.3.0"
 edition = "2021"
 license = "MIT"
 description = "Fast /proc-based desktop stack detector for fastfetch"
+repository = "https://github.com/rozeraf/desktop-stack"
+homepage = "https://github.com/rozeraf/desktop-stack"
+readme = "README.md"
 
 [dependencies]
 

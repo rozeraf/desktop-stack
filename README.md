@@ -6,7 +6,7 @@ It prints a compact line like:
 
 ```text
 Hyprland · Noctalia Shell (Quickshell) · swaync · swww · hypridle/hyprlock
-````
+```
 
 or:
 
@@ -121,12 +121,6 @@ Disable cache:
 desktop-stack --no-cache
 ```
 
-Clear cache:
-
-```bash
-desktop-stack --clear-cache
-```
-
 ## Fastfetch config
 
 Add this to `~/.config/fastfetch/config.jsonc`:
@@ -179,14 +173,6 @@ Example output:
 
 ```text
 Hyprland | Waybar | swaync | swww
-```
-
-### `DESKTOP_STACK_OVERRIDE`
-
-Force custom output.
-
-```bash
-DESKTOP_STACK_OVERRIDE="Hyprland · MyShell" desktop-stack
 ```
 
 ## Benchmark
